@@ -102,8 +102,40 @@
     ctx.fillText(`d = ${state.distanceCm} cm`, (origin.detX + bonsaiX) * 0.5 - 24, origin.eyeY + 16);
   }
 
+  function drawHeightScale(ctx, config) {
+    const scaleX = config.BONSAI_X + 78;
+    const groundY = config.GROUND_Y;
+    const maxCm = 80;
+    const topY = groundY - maxCm * config.PX_PER_CM;
+
+    ctx.save();
+    ctx.strokeStyle = "rgba(29, 49, 36, 0.35)";
+    ctx.fillStyle = "rgba(29, 49, 36, 0.7)";
+    ctx.lineWidth = 1.5;
+    ctx.font = "11px Segoe UI, sans-serif";
+    ctx.textAlign = "left";
+
+    ctx.beginPath();
+    ctx.moveTo(scaleX, groundY);
+    ctx.lineTo(scaleX, topY);
+    ctx.stroke();
+
+    for (let cm = 10; cm <= maxCm; cm += 10) {
+      const y = groundY - cm * config.PX_PER_CM;
+      ctx.beginPath();
+      ctx.moveTo(scaleX - 5, y);
+      ctx.lineTo(scaleX + 5, y);
+      ctx.stroke();
+      if (cm % 20 === 0) {
+        ctx.fillText(`${cm}cm`, scaleX + 8, y + 4);
+      }
+    }
+    ctx.restore();
+  }
+
   ns.RendererTools = {
     drawDetectiveAndHypsometer,
     drawSightlineAndTriangle,
+    drawHeightScale,
   };
 })(window);
