@@ -100,6 +100,26 @@
       notebook.openRecords(ns.CASES, progress, state.caseIndex);
     }
 
+    function prevCase() {
+      audio.playTick();
+      loadCase(state.caseIndex - 1);
+    }
+
+    function nextCase() {
+      audio.playTick();
+      loadCase(state.caseIndex + 1);
+    }
+
+    function resetAll() {
+      const fresh = ns.Storage.resetProgress();
+      progress.score = fresh.score;
+      progress.soundEnabled = fresh.soundEnabled;
+      progress.completed = fresh.completed;
+      audio.enabled = progress.soundEnabled;
+      loadCase(0);
+      hud.setFeedback("Progress reset. Start fresh from Case #1!", true);
+    }
+
     return {
       state,
       progress,
@@ -110,6 +130,9 @@
       showHint,
       toggleSound,
       openNotebook,
+      prevCase,
+      nextCase,
+      resetAll,
     };
   }
 
