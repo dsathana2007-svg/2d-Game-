@@ -49,7 +49,61 @@
     return { detX, eyeY };
   }
 
+  function drawSightlineAndTriangle(ctx, origin, state, config) {
+    const bonsaiX = config.BONSAI_X;
+    const groundY = config.GROUND_Y;
+    const rad = ns.MathUtil.degToRad(state.angleDeg);
+    const distPx = bonsaiX - origin.detX;
+    const risePx = distPx * Math.tan(rad);
+    const hitY = origin.eyeY - risePx;
+
+    // Horizontal eye-level baseline
+    ctx.save();
+    ctx.setLineDash([6, 5]);
+    ctx.strokeStyle = "rgba(29, 49, 36, 0.55)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(origin.detX, origin.eyeY);
+    ctx.lineTo(bonsaiX, origin.eyeY);
+    ctx.stroke();
+
+    // Vertical rise segment at bonsai axis
+    ctx.strokeStyle = "rgba(46, 125, 79, 0.6)";
+    ctx.beginPath();
+    ctx.moveTo(bonsaiX, groundY);
+    ctx.lineTo(bonsaiX, hitY);
+    ctx.stroke();
+    ctx.restore();
+
+    // Laser sightline from hypsometer to bonsai vertical plane
+    ctx.strokeStyle = "#e04f3e";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(origin.detX, origin.eyeY);
+    ctx.lineTo(bonsaiX, hitY);
+    ctx.stroke();
+
+    // Laser dot at bonsai plane
+    ctx.fillStyle = "#e04f3e";
+    ctx.beginPath();
+    ctx.arc(bonsaiX, hitY, 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Elevation angle arc
+    ctx.strokeStyle = "#d99b26";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(origin.detX, origin.eyeY, 44, -rad, 0);
+    ctx.stroke();
+
+    ctx.fillStyle = "#1d3124";
+    ctx.font = "bold 12px Segoe UI, sans-serif";
+    ctx.fillText(`θ = ${state.angleDeg.toFixed(1)}°`, origin.detX + 52, origin.eyeY - 12);
+    ctx.fillText(`d = ${state.distanceCm} cm`, (origin.detX + bonsaiX) * 0.5 - 24, origin.eyeY + 16);
+  }
+
   ns.RendererTools = {
     drawDetectiveAndHypsometer,
+    drawSightlineAndTriangle,
   };
 })(window);
