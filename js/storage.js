@@ -38,6 +38,12 @@
     }
   }
 
+  function resetProgress() {
+    const fresh = defaultState();
+    saveProgress(fresh);
+    return fresh;
+  }
+
   function totalStars(data) {
     return Object.values(data.completed).reduce((sum, entry) => sum + (entry.stars || 0), 0);
   }
@@ -45,6 +51,7 @@
   ns.Storage = {
     loadProgress,
     saveProgress,
+    resetProgress,
     totalStars,
   };
 })(window);
