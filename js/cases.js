@@ -1,0 +1,103 @@
+/**
+ * Bonsai mystery cases and historical botanist growth records.
+ */
+(function (global) {
+  "use strict";
+
+  const ns = (global.BonsaiGame = global.BonsaiGame || {});
+
+  const CASES = [
+    {
+      id: 1,
+      title: "Case #1: The Leaning Juniper",
+      species: "Juniperus chinensis",
+      actualHeightCm: 37.0,
+      toleranceCm: 2.0,
+      eyeHeightCm: 12.0,
+      defaultDistanceCm: 40,
+      canopyColor: "#2e7d4f",
+      potColor: "#9e583b",
+      trunkStyle: "slanting",
+      clue: "Aim the hypsometer laser cleanly at the juniper's highest needle tuft.",
+      hint: "Stand 40 cm away and align θ until the sightline touches the crown tip.",
+      growthLog: "2024: 28.4 cm | 2025: 33.1 cm | 2026: Suspected ~37 cm",
+    },
+    {
+      id: 2,
+      title: "Case #2: Crimson Maple Twin",
+      species: "Acer palmatum",
+      actualHeightCm: 46.5,
+      toleranceCm: 2.0,
+      eyeHeightCm: 12.0,
+      defaultDistanceCm: 50,
+      canopyColor: "#b83b35",
+      potColor: "#4f6272",
+      trunkStyle: "twin",
+      clue: "Measure to the taller apex of the red maple canopy, not the lower branch.",
+      hint: "Try d = 50 cm so θ stays comfortable around 34°–35°.",
+      growthLog: "2024: 38.0 cm | 2025: 42.4 cm | 2026: Rapid spring flush",
+    },
+    {
+      id: 3,
+      title: "Case #3: Ancient Black Pine",
+      species: "Pinus thunbergii",
+      actualHeightCm: 58.0,
+      toleranceCm: 1.8,
+      eyeHeightCm: 12.0,
+      defaultDistanceCm: 55,
+      canopyColor: "#1f5a3c",
+      potColor: "#5c4d42",
+      trunkStyle: "informal",
+      clue: "A tall pine! Step further back if the elevation angle feels too steep.",
+      hint: "At d = 46 cm, θ = 45° makes tan(θ) = 1.0! Check H = 12 + 46.",
+      growthLog: "2024: 51.2 cm | 2025: 54.8 cm | 2026: Needle-pruned apex",
+    },
+    {
+      id: 4,
+      title: "Case #4: Golden Ficus Mystery",
+      species: "Ficus retusa",
+      actualHeightCm: 29.5,
+      toleranceCm: 1.5,
+      eyeHeightCm: 12.0,
+      defaultDistanceCm: 35,
+      canopyColor: "#488f31",
+      potColor: "#c28748",
+      trunkStyle: "broom",
+      clue: "A compact indoor fig. Move closer for a clearer reading on the scale.",
+      hint: "At d = 30 cm, aim carefully near 30.3° and add h₀ = 12.0 cm.",
+      growthLog: "2024: 24.5 cm | 2025: 27.1 cm | 2026: Repotted in shallow tray",
+    },
+    {
+      id: 5,
+      title: "Case #5: Windswept Cedar",
+      species: "Cedrus deodara",
+      actualHeightCm: 64.0,
+      toleranceCm: 1.5,
+      eyeHeightCm: 12.0,
+      defaultDistanceCm: 60,
+      canopyColor: "#2d6a63",
+      potColor: "#3c4b57",
+      trunkStyle: "windswept",
+      clue: "Windswept branches stretch sideways, so look for the true vertical peak.",
+      hint: "Step back to d = 52 cm and test θ = 45°!",
+      growthLog: "2024: 56.0 cm | 2025: 60.2 cm | 2026: Winter apex wire removed",
+    },
+    {
+      id: 6,
+      title: "Case #6: Master Sakura",
+      species: "Prunus serrulata",
+      actualHeightCm: 51.2,
+      toleranceCm: 1.2,
+      eyeHeightCm: 12.0,
+      defaultDistanceCm: 48,
+      canopyColor: "#d66b93",
+      potColor: "#6d4c5c",
+      trunkStyle: "informal",
+      clue: "Final exam: precision within 1.2 cm earns the Master Botanist seal.",
+      hint: "Check both d and θ twice before pressing Verify!",
+      growthLog: "2024: 43.0 cm | 2025: 47.5 cm | 2026: Full cherry blossom bloom",
+    },
+  ];
+
+  ns.CASES = CASES;
+})(window);
