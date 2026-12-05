@@ -47,7 +47,37 @@
     }
   }
 
+  function drawGardenBench(ctx, w, h, config) {
+    const groundY = config.GROUND_Y;
+
+    // Wooden garden bench top
+    ctx.fillStyle = "#8a6240";
+    ctx.fillRect(0, groundY, w, 20);
+    ctx.fillStyle = "#6c4b2f";
+    ctx.fillRect(0, groundY + 20, w, h - groundY - 20);
+
+    // Metric ruler ticks leftward from bonsai base
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
+    ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+    ctx.font = "11px Segoe UI, sans-serif";
+    ctx.textAlign = "center";
+
+    for (let cm = 10; cm <= 90; cm += 10) {
+      const rx = config.BONSAI_X - cm * config.PX_PER_CM;
+      if (rx < 30) continue;
+      ctx.lineWidth = cm % 20 === 0 ? 2 : 1;
+      ctx.beginPath();
+      ctx.moveTo(rx, groundY);
+      ctx.lineTo(rx, groundY + (cm % 20 === 0 ? 12 : 7));
+      ctx.stroke();
+      if (cm % 20 === 0) {
+        ctx.fillText(`${cm}cm`, rx, groundY + 34);
+      }
+    }
+  }
+
   ns.RendererBg = {
     drawSkyAndHills,
+    drawGardenBench,
   };
 })(window);
