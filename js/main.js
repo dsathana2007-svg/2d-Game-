@@ -38,6 +38,9 @@
     document.getElementById("btn-hint").addEventListener("click", () => game.showHint());
     document.getElementById("btn-sound").addEventListener("click", () => game.toggleSound());
     document.getElementById("btn-notebook").addEventListener("click", () => game.openNotebook());
+    document.getElementById("btn-prev").addEventListener("click", () => game.prevCase());
+    document.getElementById("btn-next").addEventListener("click", () => game.nextCase());
+    document.getElementById("btn-reset").addEventListener("click", () => game.resetAll());
 
     hud.els.inputHeight.addEventListener("keydown", (e) => {
       if (e.key === "Enter") game.submitGuess();
@@ -54,6 +57,7 @@
       ctx.clearRect(0, 0, config.CANVAS_WIDTH, config.CANVAS_HEIGHT);
       ns.RendererBg.drawSkyAndHills(ctx, config.CANVAS_WIDTH, config.CANVAS_HEIGHT, timeSec);
       ns.RendererBg.drawGardenBench(ctx, config.CANVAS_WIDTH, config.CANVAS_HEIGHT, config);
+      ns.RendererTools.drawHeightScale(ctx, config);
       ns.RendererBonsai.drawBonsai(ctx, game.currentCase(), config, timeSec);
       const origin = ns.RendererTools.drawDetectiveAndHypsometer(ctx, game.state, config);
       ns.RendererTools.drawSightlineAndTriangle(ctx, origin, game.state, config);
